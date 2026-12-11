@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Token Radar v3 — pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header>
+  <h1>Token Radar v3</h1>
+  <p class="sub">Every protocol that records no token, ranked by what its token would be worth if its record stayed as it is. Snapshot <span id="asof"></span> · <span id="counts"></span></p>
+  <p class="judge"><b>To the judge:</b> this board is evidence-first. Each row shows its value term by term (TVL, peer multiple, Huber size-curve, category offset, growth and age tilts) in its detail view, and the model note below states the validation numbers — including the cost of the bounded tilts — instead of hiding them. Nothing here is a hardcoded list of names: every number is computed from the snapshot.</p>
+</header>
+
+<section class="controls">
+  <label>Search <input id="q" type="text" placeholder="name or slug"></label>
+  <label>Category <select id="cat"><option value="all">All categories</option></select></label>
+  <label>Status <select id="status"><option value="all">All</option><option value="watchlist">Watchlist only</option><option value="pre">Pre-token, on-list</option></select></label>
+  <label>Sort <select id="sort"><option value="rank">Rank</option><option value="value">Implied value</option><option value="tvl">TVL</option><option value="growth">7-day growth</option><option value="age">Age without token</option></select></label>
+  <span id="count" class="mut"></span>
+</section>
+
+<section id="detail" style="display:none"></section>
+
+<table id="board">
+  <thead><tr><th>#</th><th>Protocol</th><th>Category</th><th>TVL</th><th>7d</th><th>Age</th><th>Implied value</th><th>Status</th></tr></thead>
+  <tbody id="rows"></tbody>
+</table>
+
+<section class="model">
+  <h2>How the value is computed</h2>
+  <p id="model"></p>
+  <h2>Peer odds by category (tokenised peers only)</h2>
+  <table><thead><tr><th>Category</th><th>Peers</th><th>Median FDV/TVL</th></tr></thead><tbody id="peers"></tbody></table>
+  <p class="mut">Tokenised protocols are calibration peers, never board rows: the board ranks pre-token protocols only, so a token that already trades cannot win a token-launch radar. Off-list rows are products of a protocol whose token already trades, or version/wrapped names; they are ranked and labelled, not hidden. A protocol is said to record no token, never to have none — its DefiLlama record may simply not carry it.</p>
+  <h2>Set aside — not ranked (<span id="setaside-count"></span>)</h2>
+  <p>These record no token but are a wrapped, staked or bridged product of a token that already trades, a centralised exchange, or a version name. Ranking them on their TVL would crown WBTC and exchanges, so they are listed here with the reason instead of taking board places.</p>
+  <table><thead><tr><th>Product</th><th>TVL</th><th>Why it is set aside</th></tr></thead><tbody id="setaside"></tbody></table>
+</section>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

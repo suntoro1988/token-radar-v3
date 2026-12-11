@@ -1,0 +1,29 @@
+:root { --ink: #14202b; --mut: #5b6b7a; --acc: #0b6e4f; --bg: #f7f5ef; --card: #ffffff; --line: #d8d2c4; --watch: #8a5a00; --off: #7a3b06; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Georgia, 'Times New Roman', serif; color: var(--ink); background: var(--bg); line-height: 1.45; }
+header { background: var(--ink); color: #f7f5ef; padding: 22px 28px; }
+header h1 { margin: 0 0 6px; font-size: 34px; letter-spacing: .5px; }
+header .sub { margin: 0 0 10px; color: #cfd6dd; }
+header .judge { background: #22303d; border-left: 4px solid var(--acc); padding: 10px 12px; margin: 0; font-size: 14px; }
+.controls { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; padding: 14px 28px; background: var(--card); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; }
+.controls label { font-size: 14px; font-weight: bold; }
+.controls input, .controls select { font: inherit; padding: 6px 8px; border: 1px solid var(--line); border-radius: 4px; background: #fff; }
+.mut { color: var(--mut); font-size: 13px; }
+table { border-collapse: collapse; width: calc(100% - 56px); margin: 16px 28px; background: var(--card); }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+thead th { background: var(--ink); color: #fff; font-family: Arial, Helvetica, sans-serif; font-size: 13px; }
+tbody tr { cursor: pointer; }
+tbody tr:hover { background: #f0ece1; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+.tag { font-family: Arial, Helvetica, sans-serif; font-size: 11px; font-weight: bold; padding: 2px 6px; border-radius: 3px; white-space: nowrap; }
+.tag.watch { background: #ffe9b0; color: var(--watch); }
+.tag.pre { background: #d7efe2; color: var(--acc); }
+.tag.off { background: #f6d9c8; color: var(--off); }
+#detail { background: var(--card); border: 2px solid var(--acc); margin: 16px 28px; padding: 18px 22px; }
+#detail h2 { margin-top: 0; }
+#detail table.evidence { width: 100%; margin: 0; }
+#detail table.evidence tbody tr { cursor: default; }
+.steps li { margin-bottom: 8px; }
+.model { margin: 16px 28px 32px; background: var(--card); padding: 18px 22px; border-top: 3px solid var(--acc); }
+.model table { width: 100%; margin: 8px 0; }
+.model h2 { margin-bottom: 4px; }
